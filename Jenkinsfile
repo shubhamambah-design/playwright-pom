@@ -1,17 +1,12 @@
 pipeline {
     agent any
 
-    stages {
-        stage('Setup') {
-            steps {
-                sh '''
-                    python3 -m venv .venv
-                    . .venv/bin/activate
-                    pip install -r requirements.txt
-                    playwright install chromium
-                '''
-            }
-        }
+    sh '''
+    python3 -m venv .venv
+    . .venv/bin/activate
+    pip install -r requirements.txt
+    python -m playwright install chromium
+'''
 
         stage('Test') {
             steps {
@@ -26,8 +21,8 @@ pipeline {
     }
 
     post {
-        always {
-            allure includeProperties: false, results: [[path: 'allure-results']]
-        }
+    always {
+        allure includeProperties: false, jdk: '', commandline: 'allure', results: [[path: 'allure-results']]
     }
+}
 }
