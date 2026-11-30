@@ -17,10 +17,8 @@ pipeline {
             steps {
                 sh '''
                     . .venv/bin/activate
-                   pytest -o addopts="" --browser chromium \
-    --base-url https://www.facebook.com \
-    --alluredir=allure-results --clean-alluredir -v \
-    tests/test_facebook_login.py
+                    pytest -o addopts="" --browser chromium --base-url https://www.facebook.com --alluredir=allure-results --clean-alluredir -v tests/test_facebook_login.py
+                '''
             }
         }
     }
