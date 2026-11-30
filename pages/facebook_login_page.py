@@ -1,4 +1,4 @@
-from playwright._impl import page
+import allure
 from playwright.sync_api import Page
 from pages.base_page import BasePage
 
@@ -10,11 +10,8 @@ class FacebookLoginPage(BasePage):
         self.password_input = page.get_by_role("textbox", name="Password")
         self.login_button = page.get_by_role("button", name="Log in")
 
+    @allure.step("Log in with email: {email}")
     def login(self, email: str, password: str):
         self.email_input.fill(email)
         self.password_input.fill(password)
         self.login_button.click()
-
-        self.email_input = page.locator("input[name='email']")
-        self.password_input = page.locator("input[name='pass']")
-        self.login_button = page.locator("[name='login'], button[type='submit']").first
