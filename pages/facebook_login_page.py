@@ -1,3 +1,4 @@
+from playwright._impl import page
 from playwright.sync_api import Page
 from pages.base_page import BasePage
 
@@ -13,3 +14,7 @@ class FacebookLoginPage(BasePage):
         self.email_input.fill(email)
         self.password_input.fill(password)
         self.login_button.click()
+
+        self.email_input = page.locator("input[name='email']")
+        self.password_input = page.locator("input[name='pass']")
+        self.login_button = page.locator("[name='login'], button[type='submit']").first
